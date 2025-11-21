@@ -1,4 +1,5 @@
-import MovieCard from "./Moviecard.jsx";
+
+import MovieList from "./MovieList.jsx";
 
 
 function App() {
@@ -6,8 +7,9 @@ function App() {
 
   return (
     <>
+    <h1>Movie App</h1>
    
-   <MovieCard />
+   <MovieList />
    </>
   )
 }
