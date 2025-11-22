@@ -6,7 +6,7 @@ class MovieCard extends Component{
   
 
     render(){
-      const {title,plot,poster,rating,price,star,fav,isIncart}=this.props.movies;
+      const {title,plot,poster,rating,price,star,fav,isInCart}=this.props.movies;
       return  (
         <div className="main">
           <div className="movie-card">
@@ -22,7 +22,11 @@ class MovieCard extends Component{
               <div className="footer">
                 <div className="rating">{rating}</div>
                 <div className="star-dis">
-                  <img src="https://cdn-icons-png.flaticon.com/128/43/43625.png" alt="decrease" className="str-btn" onClick={this.reduceStars}/>
+                  <img src="https://cdn-icons-png.flaticon.com/128/43/43625.png" alt="decrease" className="str-btn" onClick={()=>
+                    {
+                      this.props.reduceStar(this.props.movies)
+                    }
+                  }/>
                   <img src="https://cdn-icons-png.flaticon.com/128/1828/1828884.png" alt="star" className="stars"  />
                   <img src="https://cdn-icons-png.flaticon.com/128/20/20183.png" alt="increase" className="str-btn" onClick={()=>
                     {
@@ -31,9 +35,9 @@ class MovieCard extends Component{
                   }/>
                   <span>{star}</span>
                 </div>
-                {fav?<button className="unfavourite-btn" onClick={this.handleFav}>UnFavourite</button>: <button className="favourite-btn" onClick={this.handleFav}>Favourite</button>}
+                {fav?<button className="unfavourite-btn" onClick={()=>{ this.props.toggleFav(this.props.movies)}}>UnFavourite</button>: <button className="favourite-btn" onClick={()=>{ this.props.toggleFav(this.props.movies)}}>Favourite</button>}
                
-               {isIncart?<button className="remove-cart-btn" onClick={this.handleCart}>Remove from cart</button>:<button className="cart-btn"onClick={this.handleCart}>Add to cart</button>}
+               {isInCart?<button className="remove-cart-btn" onClick={()=>{this.props.toggleCart(this.props.movies)}}>Remove from cart</button>:<button className="cart-btn"onClick={()=>{this.props.toggleCart(this.props.movies)}}>Add to cart</button>}
                 
                
               </div>
